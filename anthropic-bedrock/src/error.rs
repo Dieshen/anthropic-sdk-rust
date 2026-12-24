@@ -130,11 +130,7 @@ impl BedrockApiError {
 
         // Check for throttling error types
         let error_type_lower = self.error_type.to_lowercase();
-        if error_type_lower.contains("throttl") || error_type_lower.contains("rate") {
-            return true;
-        }
-
-        false
+        error_type_lower.contains("throttl") || error_type_lower.contains("rate")
     }
 
     /// Returns `true` if this is a throttling/rate limit error.
