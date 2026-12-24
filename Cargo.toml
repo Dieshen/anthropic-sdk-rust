@@ -1,5 +1,5 @@
 [workspace]
-resolver = "2"
+resolver = "3"
 members = ["anthropic", "anthropic-bedrock", "anthropic-vertex"]
 
 [workspace.package]
@@ -23,8 +23,10 @@ serde_json = "1.0"
 serde_urlencoded = "0.7"
 
 # HTTP client
-reqwest = { version = "0.12", default-features = false, features = [
+reqwest = { version = "0.13", default-features = false, features = [
+    "form",
     "json",
+    "query",
     "stream",
     "multipart",
 ] }
@@ -50,8 +52,8 @@ chrono = { version = "0.4", features = ["serde"] }
 tracing = "0.1"
 
 # Crypto (pure Rust - for AWS Signature V4)
-sha2 = "0.10"
-hmac = "0.12"
+sha2 = "0.11"
+hmac = "0.13"
 hex = "0.4"
 crc32fast = "1.4"
 

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- reqwest 0.13. **With the default `rustls-tls` feature, certificates are now checked against the operating system's
+  trust store** instead of a list built into the binary. A minimal container needs its `ca-certificates` package.
+- jsonwebtoken 12, sha2 0.11, hmac 0.13 and dirs 7.
+
 ## [0.1.0] - 2026-01-13
 
 ### Added

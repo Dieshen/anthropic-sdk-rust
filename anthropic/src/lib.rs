@@ -35,6 +35,8 @@
 //! - `vertex`: Enable Google Vertex AI integration
 //! - `beta`: Enable beta API features
 
+// The suggested assert_eq! forms need a typed empty value in every test.
+#![cfg_attr(test, allow(clippy::assert_is_empty))]
 #![forbid(unsafe_code)]
 #![warn(
     missing_docs,

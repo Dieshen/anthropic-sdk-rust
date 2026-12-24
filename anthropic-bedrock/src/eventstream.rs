@@ -981,7 +981,7 @@ mod tests {
         match &events[0] {
             Event::Message(msg) => {
                 assert_eq!(msg.event_type, "ping");
-                assert!(msg.payload.is_empty());
+                assert_eq!(msg.payload, "");
             }
             Event::Exception(_) => panic!("Expected message event"),
         }

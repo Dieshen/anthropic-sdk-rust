@@ -11,7 +11,7 @@ categories = ["api-bindings", "asynchronous"]
 
 [features]
 default = ["rustls-tls"]
-rustls-tls = ["reqwest/rustls-tls"]
+rustls-tls = ["reqwest/rustls"]
 native-tls = ["reqwest/native-tls"]
 
 [dependencies]
@@ -35,11 +35,11 @@ secrecy.workspace = true
 chrono.workspace = true
 
 # For JWT signing (Google service account auth)
-jsonwebtoken = "9.3"
+jsonwebtoken = { version = "12", default-features = false, features = ["use_pem", "aws_lc_rs"] }
 base64.workspace = true
 
 # For home directory detection (ADC file locations)
-dirs = "5.0"
+dirs = "7"
 
 [dev-dependencies]
 tokio = { workspace = true, features = ["full", "test-util"] }
